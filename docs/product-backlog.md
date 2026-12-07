@@ -22,10 +22,10 @@ specific features.
 Acceptance Criteria:
 
 - Users must authenticate before accessing user-specific features and booking
-operations.
+  operations.
 - The system must identify authenticated users.
 - The authentication process shall use a local database to simulate university
-SSO.
+  SSO.
 
 ### EP-02: Facility Availability
 
@@ -52,11 +52,11 @@ Acceptance Criteria:
 - Users can select a facility and an available time slot.
 - Booking start and end times must be selectable in 30-minute increments.
 - Booking requests must be submitted at least one hour before the requested
-start time.
+  start time.
 - The system must prevent bookings that conflict with existing pending or
-approved bookings.
+  approved bookings.
 - Library discussion room and laboratory bookings must enter the pending
-approval process.
+  approval process.
 - Sports facility bookings must be automatically approved.
 
 ### EP-04: Booking Management
@@ -70,7 +70,7 @@ Acceptance Criteria:
 
 - Users can view their own booking records.
 - Users must not be able to view or manage another user's bookings through
-regular user access.
+  regular user access.
 
 #### PB-05: Cancel Booking
 
@@ -80,7 +80,7 @@ that I no longer need.
 Acceptance Criteria:
 
 - Users can cancel their own pending or approved bookings at least one hour
-before the scheduled start time.
+  before the scheduled start time.
 - Administrators can cancel bookings submitted by any user at any time.
 - Cancelled bookings must no longer occupy facility time slots.
 
@@ -95,12 +95,13 @@ Acceptance Criteria:
 
 - Only pending booking requests shall be available for approval or rejection.
 - Administrators can view pending booking requests.
-- Only staff members with administrator permissions can perform approval actions.
+- Only staff members with administrator permissions can perform approval
+  actions.
 
 #### PB-07: Approve Booking
 
-As an administrator, I want to approve pending booking requests so that users can
-reserve facilities requiring approval.
+As an administrator, I want to approve pending booking requests so that users
+can reserve facilities requiring approval.
 
 Acceptance Criteria:
 
@@ -109,8 +110,8 @@ Acceptance Criteria:
 
 #### PB-08: Reject Booking
 
-As an administrator, I want to reject pending booking requests so that unsuitable
-reservations are not accepted.
+As an administrator, I want to reject pending booking requests so that
+unsuitable reservations are not accepted.
 
 Acceptance Criteria:
 
@@ -131,6 +132,6 @@ implementing the affected functionality.
 
 The following matters may affect future backlog refinement:
 
-- The precise definition of developer privileges and their relationship with user
-identities.
+- The precise definition of developer privileges and their relationship with
+  user identities.
 - Whether teaching staff should be represented separately from general staff.
