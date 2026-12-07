@@ -1,6 +1,6 @@
 # SpaceSync
 
-*A web-based campus facility booking system.*
+_A web-based campus facility booking system._
 
 ## Overview
 
@@ -17,5 +17,6 @@ Potential facilities include:
 - Laboratories
 - Sports facilities
 
-*SpaceSync is developed as a group project for SSW4201 (Software Development Methodology),*
-*with a focus on applying **Agile Development** practices and **DevOps principles**.*
+_SpaceSync is developed as a group project for SSW4201 (Software Development_
+_Methodology), with a focus on applying **Agile Development** practices and_
+_**DevOps principles**._
