@@ -2,8 +2,8 @@
 
 ## 1. Overview
 
-SpaceSync adopts a layered monolithic architecture with separate frontend and
-backend applications.
+SpaceSync adopts a modular monolithic architecture for its backend, with a
+separate frontend application.
 
 The system is organized into three logical tiers: Presentation, Application, and
 Data. Each tier has distinct responsibilities to maintain separation of concerns
@@ -11,7 +11,7 @@ and simplify future development.
 
 ## 2. Architectural Style
 
-SpaceSync adopts **Monolithic Architecture** for its backend.
+SpaceSync adopts **Modular Monolithic Architecture** for its backend.
 
 The frontend and backend are developed as independent applications with distinct
 responsibilities.
@@ -90,7 +90,29 @@ independently.
 
 ## 6. Technology Stack
 
-The specific programming languages, frameworks, and database technologies have
-not yet been determined.
+The following technologies are selected for the initial implementation of
+SpaceSync.
 
-Technology choices will be documented as the architecture is further refined.
+### 6.1 Frontend
+
+- **HTML5:** Defines the structure and content of web pages.
+- **CSS3:** Handles page styling and layout.
+- **Vanilla JavaScript:** Implements user interactions and communicates with
+  the backend through the REST API.
+
+### 6.2 Backend
+
+- **Python:** The primary programming language for backend development.
+- **Flask:** Handles HTTP requests and provides the REST API.
+
+### 6.3 Database
+
+- **SQLite:** Provides persistent storage for application data.
+- **SQLAlchemy:** Provides ORM functionality and manages database interactions
+  between the backend and SQLite.
+
+### 6.4 Development Tools
+
+- **uv:** Manages the Python development environment and dependencies.
+- **pytest:** Provides automated testing.
+- **Git and GitHub:** Support version control and collaborative development.
