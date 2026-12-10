@@ -8,6 +8,9 @@ __pycache__/
 # Build artifacts
 build/
 
+# Runtime data
+instance/
+
 # Testing
 .pytest_cache/
 
