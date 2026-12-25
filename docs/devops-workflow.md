@@ -123,21 +123,11 @@ and coordinate tasks between team members.
 
 ## 6. Continuous Integration and Delivery
 
-The team plans to introduce a CI/CD pipeline to support
-automated builds and testing.
+The team has introduced a CI pipeline to support automated builds and testing.
+A CD pipeline may be introduced in the future.
 
-The proposed workflow is:
-
-1. A team member pushes changes to a development branch.
-2. Automated build and test checks are triggered.
-3. The team reviews the results.
-4. Failed checks are resolved before merging.
-5. Approved changes are merged into the main branch.
-6. A tested version is prepared for deployment.
-
-For SpaceSync, an important verification scenario is ensuring
-that two users cannot successfully reserve the same facility
-for the same time slot.
+The current CI configuration and testing approach are documented in
+`docs/ci-cd-testing-plan.md`.
 
 ## 7. Team Responsibilities
 
