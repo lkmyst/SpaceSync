@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from werkzeug.security import check_password_hash
 
 from spacesync.authentication import authentication_bp
+from spacesync.models.enums import UserType
 from spacesync.models.user import User
 
 
@@ -46,6 +47,9 @@ def login():
         if user is None:
             return jsonify({"error": "Invalid credentials"}), 401
 
+        if user.user_type is UserType.SYSTEM:
+            return jsonify({"error": "Invalid credentials"}), 401
+
         if not check_password_hash(user.password_hash, password):
             return jsonify({"error": "Invalid credentials"}), 401
 
@@ -57,7 +61,7 @@ def login():
     return jsonify({"message": "Login successful"}), 200
 
 
-# TODO: Logout route
 @authentication_bp.post("/logout")
 def logout():
-    return jsonify({"error": "Not implemented"}), 501
+    session.clear()
+    return "", 204
