@@ -12,10 +12,6 @@ The database currently consists of three core entities:
 - **Facility**: Stores information about bookable facilities.
 - **Booking**: Stores booking requests and their lifecycle information.
 
-This document establishes the logical database design baseline. Detailed data
-types, database constraints, and implementation-specific decisions will be
-specified in subsequent revisions.
-
 ## 2. Design Principles
 
 The database design follows these principles:
@@ -36,14 +32,14 @@ The database design follows these principles:
 The User entity stores information about individuals and system accounts
 interacting with SpaceSync.
 
-| Attribute       | Key    | Nullable | Description                              |
-| --------------- | ------ | -------- | ---------------------------------------- |
-| `user_id`       | PK     | No       | Internal user identifier                 |
-| `login_id`      | UNIQUE | No       | School login identifier                  |
-| `password_hash` |        | No       | Hashed password for local authentication |
-| `display_name`  |        | No       | User's display name                      |
-| `user_type`     |        | No       | Type of user                             |
-| `is_admin`      |        | No       | Indicates administrator privileges       |
+| Attribute       | Data Type      | Key Constraints | Nullable             | Description                              |
+| --------------- | -------------- | --------------- | -------------------- | ---------------------------------------- |
+| `user_id`       | Integer        | Primary Key     | No                   | Internal user identifier                 |
+| `login_id`      | String(50)     | UNIQUE          | No                   | School login identifier                  |
+| `password_hash` | String(255)    |                 | No (except `System`) | Hashed password for local authentication |
+| `display_name`  | String(50)     |                 | No                   | User's display name                      |
+| `user_type`     | Enum(UserType) |                 | No                   | Type of user                             |
+| `is_admin`      | Boolean        |                 | No                   | Indicates administrator privileges       |
 
 #### User Types
 
@@ -75,6 +71,8 @@ The following rules apply:
 - A System account cannot be the owner of a Booking.
 - A System account must not be deleted through ordinary administrative
   operations.
+- A System account always has `user_id = 0` and `login_id = 'system'`.
+- The `password_hash` of a System account must be `NULL`.
 
 #### System Account
 
@@ -102,11 +100,11 @@ integration is introduced in the future.
 
 The Facility entity stores information about resources available for booking.
 
-| Attribute       | Key | Nullable | Description                                          |
-| --------------- | --- | -------- | ---------------------------------------------------- |
-| `facility_id`   | PK  | No       | Internal facility identifier                         |
-| `facility_name` |     | No       | Facility name                                        |
-| `need_review`   |     | No       | Indicates whether administrator approval is required |
+| Attribute       | Data Type  | Key Constraints | Nullable | Description                                          |
+| --------------- | ---------- | --------------- | -------- | ---------------------------------------------------- |
+| `facility_id`   | Integer    | Primary Key     | No       | Internal facility identifier                         |
+| `facility_name` | String(50) |                 | No       | Facility name                                        |
+| `need_review`   | Boolean    |                 | No       | Indicates whether administrator approval is required |
 
 #### Review Requirement
 
@@ -140,17 +138,17 @@ facility categories or hardcoding category-to-approval mappings.
 The Booking entity stores booking requests and their current lifecycle
 information.
 
-| Attribute     | Key            | Nullable | Description                                              |
-| ------------- | -------------- | -------- | -------------------------------------------------------- |
-| `booking_id`  | PK             | No       | Internal booking identifier                              |
-| `user_id`     | FK -> User     | No       | User who created the booking                             |
-| `facility_id` | FK -> Facility | No       | Facility being booked                                    |
-| `start_time`  |                | No       | Booking start time                                       |
-| `end_time`    |                | No       | Booking end time                                         |
-| `created_at`  |                | No       | Booking submission time                                  |
-| `status`      |                | No       | Current booking status                                   |
-| `reviewed_by` | FK -> User     | Yes      | User or system account responsible for the latest review |
-| `reviewed_at` |                | Yes      | Timestamp of the latest review                           |
+| Attribute     | Data Type        | Key Constraints         | Nullable | Description                                              |
+| ------------- | ---------------- | ----------------------- | -------- | -------------------------------------------------------- |
+| `booking_id`  | Integer          | Primary Key             | No       | Internal booking identifier                              |
+| `user_id`     | Integer          | Foreign Key -> User     | No       | User who created the booking                             |
+| `facility_id` | Integer          | Foreign Key -> Facility | No       | Facility being booked                                    |
+| `start_time`  | DateTime         |                         | No       | Booking start time                                       |
+| `end_time`    | DateTime         |                         | No       | Booking end time                                         |
+| `created_at`  | DateTime         |                         | No       | Booking submission time                                  |
+| `status`      | Enum(StatusType) |                         | No       | Current booking status                                   |
+| `reviewed_by` | Integer          | Foreign Key -> User     | Yes      | User or system account responsible for the latest review |
+| `reviewed_at` | DateTime         |                         | Yes      | Timestamp of the latest review                           |
 
 Each Booking belongs to exactly one User and one Facility.
 
@@ -336,10 +334,6 @@ The following integrity rules must be enforced by the database or backend:
 - A Booking must not conflict with another occupied booking for the same
   Facility.
 
-The exact SQL data types, CHECK constraints, foreign key deletion behavior, and
-other database-level constraints will be specified during the detailed logical
-database design.
-
 ## 8. Open Questions and Deferred Decisions
 
 The following decisions remain open or deferred:
@@ -349,20 +343,19 @@ The following decisions remain open or deferred:
 | Administrator cancellation scope       | Assumed to cover Pending and Approved only | Open Question |
 | Booking operation history              | May introduce `BookingLog` later           | Deferred      |
 | Actual booking attendance verification | Not included in current scope              | Deferred      |
-| Exact SQL data types                   | To be determined                           | Pending       |
 | Database constraints                   | To be specified                            | Pending       |
 | Foreign key deletion behavior          | To be specified                            | Pending       |
 | Database migration strategy            | To be determined during implementation     | Deferred      |
 
 ## 9. Scope of Future Revisions
 
-The next stage of database design will specify:
+The remaining database design work:
 
-1. Exact data types for all attributes.
-2. Nullability and uniqueness constraints.
-3. CHECK constraints and other integrity rules.
-4. Foreign key update and deletion behavior.
-5. Final Entity Relationship Diagram (ERD).
+- [x] Exact data types for all attributes.
+- [x] Nullability and uniqueness constraints.
+- [ ] CHECK constraints and other integrity rules.
+- [ ] Foreign key update and deletion behavior.
+- [ ] Final Entity Relationship Diagram (ERD).
 
 The resulting design will serve as the reference for implementing the database
 models using SQLAlchemy.
