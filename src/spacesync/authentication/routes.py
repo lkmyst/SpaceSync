@@ -47,7 +47,7 @@ def login():
         if user is None:
             return jsonify({"error": "Invalid credentials"}), 401
 
-        if user.user_type is UserType.SYSTEM:
+        if user.user_type is UserType.SYSTEM or user.password_hash is None:
             return jsonify({"error": "Invalid credentials"}), 401
 
         if not check_password_hash(user.password_hash, password):

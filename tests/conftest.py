@@ -1,3 +1,4 @@
+from collections.abc import Generator
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,7 @@ from spacesync.config import BaseConfig
 
 
 @pytest.fixture
-def app(tmp_path: Path) -> Flask:
+def app(tmp_path: Path) -> Generator[Flask]:
     class TestingConfig(BaseConfig):
         SECRET_KEY = "test-secret-key"
         TESTING = True
@@ -20,4 +21,9 @@ def app(tmp_path: Path) -> Flask:
             database=str(DATABASE_PATH / "test.db"),
         )
 
-    return create_app(TestingConfig)
+    app = create_app(TestingConfig)
+
+    try:
+        yield app
+    finally:
+        app.extensions["spacesync_database_engine"].dispose()

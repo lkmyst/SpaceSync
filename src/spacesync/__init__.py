@@ -5,6 +5,7 @@ from flask import Flask
 from spacesync.authentication import authentication_bp
 from spacesync.config import PROJECT_ROOT, BaseConfig
 from spacesync.database import create_database_engine, create_session_factory
+from spacesync.database.base import Base
 
 INSTANCE_PATH = PROJECT_ROOT / "instance"
 
@@ -26,6 +27,8 @@ def create_app(config_class: type[BaseConfig]) -> Flask:
 
     app.extensions["spacesync_database_engine"] = database_engine
     app.extensions["spacesync_database_session_factory"] = database_session_factory
+
+    Base.metadata.create_all(database_engine)
 
     app.register_blueprint(authentication_bp)
 
