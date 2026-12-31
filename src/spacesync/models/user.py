@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, Enum, String
+from sqlalchemy import Boolean, CheckConstraint, Enum, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from spacesync.database.base import Base
@@ -13,6 +13,17 @@ if TYPE_CHECKING:
 class User(Base):
     __tablename__ = "user"
 
+    __table_args__ = (
+        CheckConstraint(
+            """
+            (user_type = 'System' AND password_hash IS NULL)
+            OR
+            (user_type != 'System' AND password_hash IS NOT NULL)
+            """,
+            name="ck_user_password_hash_by_user_type",
+        ),
+    )
+
     user_id: Mapped[int] = mapped_column(
         primary_key=True
     )
@@ -23,9 +34,9 @@ class User(Base):
         nullable=False
     )
 
-    password_hash: Mapped[str] = mapped_column(
+    password_hash: Mapped[str | None] = mapped_column(
         String(255),
-        nullable=False
+        nullable=True
     )
 
     display_name: Mapped[str] = mapped_column(

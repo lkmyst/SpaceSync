@@ -24,7 +24,8 @@ or release the application.
 
 ### 1.2 Automated Tests
 
-The current automated suite covers the initial project foundation:
+The automated suite currently covers the project foundation and authentication
+functionality:
 
 - `tests/test_smoke.py` verifies that the installed `spacesync` package can be
   imported. It confirms the package environment is usable, but it does not
@@ -32,9 +33,12 @@ The current automated suite covers the initial project foundation:
 - `tests/database/` verifies database engine creation, SQLite foreign-key
   enforcement and session-factory creation. Its fixtures use isolated
   temporary SQLite databases rather than developer data.
+- `tests/authentication/` verifies login and logout functionality, including
+  successful authentication, invalid credentials, account restrictions and
+  session handling.
 
-Business-rule tests will be added alongside the corresponding features. The
-priority areas are listed in Section 3.
+Automated tests are developed alongside their corresponding features. Further
+coverage will be added as additional functionality is implemented.
 
 ### 1.3 Verification and Quality Gate
 
@@ -146,9 +150,8 @@ implementation progresses.
 
 ## 4. Dependencies and Open Questions
 
-- Business-rule testing depends on the booking availability, booking, approval
-  and authentication implementations. Existing tests cover foundation behaviour
-  only.
+- Remaining business-rule testing depends on the facility availability, booking
+  and approval implementations.
 - The following design decisions remain open and should be clarified before
   corresponding tests are finalized:
   - Developer privileges
